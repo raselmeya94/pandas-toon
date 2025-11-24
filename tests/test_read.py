@@ -5,7 +5,7 @@ import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 # Import the `read_toon` function from the `pandas_toon` module
-from pandas_toon import read_toon
+from pandas2toon import read_toon
 import pandas as pd
 
 # Set pandas display option to show all columns

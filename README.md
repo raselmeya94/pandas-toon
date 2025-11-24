@@ -1,4 +1,4 @@
-# pandas-toon
+# pandas2toon
 
 A Python library for seamless conversion between pandas DataFrames and TOON (Tabular Object Oriented Notation) format. This library simplifies working with TOON files by providing easy-to-use functions for reading and writing structured data with support for nested structures.
 
@@ -20,13 +20,13 @@ A Python library for seamless conversion between pandas DataFrames and TOON (Tab
 Install via pip:
 
 ```bash
-pip install pandas-toon
+pip install pandas2toon
 ```
 
 ## Quick Start
 
 ```python
-from pandas_toon import read_toon, to_toon
+from pandas2toon import read_toon, to_toon
 
 # Read a TOON file into a DataFrame
 df = read_toon("data.toon")
