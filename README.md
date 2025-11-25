@@ -62,7 +62,7 @@ df = read_toon("data.toon", format_type="tabular_array")
 * **`file_path`** (str | TextIO): Path to the TOON file or file-like object
 * **`flatten_nested`** (bool, default=False): Whether to flatten nested structures into columns
 * **`nested_depth`** (int, default=0): Maximum depth to flatten (0 = fully flatten)
-* **`format_type`** (str, default="object"): Reader format mode (`"object"`, `"tabular_array"`, `"nested_dict"`)
+* **`format_type`** (str, default="tabular_array"): Format mode. Options: `"tabular_array"` (implemented) and `"object"` (under development).
 
 #### Example with Nested Data
 
