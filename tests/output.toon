@@ -1,0 +1,10 @@
+[2|]:
+  - id: 1
+    name: Alice
+    contact:
+      email: alice@example.com
+  - id: 2
+    name: Bob
+    contact:
+      phone: 555-1234
+      fax: 555-5678

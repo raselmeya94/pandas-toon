@@ -1,10 +1,11 @@
 import sys
 import os
-import pandas as pd
-from pandas_toon import read_toon, to_toon
 
 # Add the project root path to sys.path for module imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+import pandas as pd
+from pandas2toon import read_toon, to_toon
+
 
 ##############################
 # Test Cases: Saving pandas DataFrame to TOON format
@@ -12,8 +13,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 # Define the sample pandas DataFrame to convert to TOON format
 df = pd.DataFrame([
-    {"id": 1, "name": "Alice", "scores": [85, 90, 95], "details": {"age": 20, "city": "NY"}},
-    {"id": 2, "name": "Bob", "scores": [78, 82, 88], "details": {"age": 22, "city": "LA"}}
+    {"id": 1, "name": "Alice", "contact": {"email": "alice@example.com"}},
+    {"id": 2, "name": "Bob",  "contact": {"phone":"555-1234", "fax":"555-5678"}}
 ])
 
 # Option 1: Convert the DataFrame to a TOON string with default settings

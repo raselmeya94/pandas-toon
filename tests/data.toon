@@ -1,10 +1,19 @@
-[2]:
-  - id: 1
-    name: Alice
-    contact:
-      email: alice@example.com
-  - id: 2
-    name: Bob
-    contact:
-      phone: 555-1234
-      fax: 555-5678
+
+TOON DATA:
+---------------------------------
+person[3]{id,name,join_date}:
+  1, Alice, 2023-01-15
+  2, Bob, 2022-03-22
+  3, Charlie, 2021-06-30
+
+
+PANDAS READ TOON:
+----------------------------------
+
+  id     name   join_date
+0  1    Alice  2023-01-15
+1  2      Bob  2022-03-22
+2  3  Charlie  2021-06-30
+
+
+

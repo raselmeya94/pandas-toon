@@ -2,7 +2,7 @@
 from __future__ import annotations
 from typing import List
 import pandas as pd
-
+import re
 try:
     import yaml
     HAS_YAML = True
@@ -10,6 +10,7 @@ except ImportError:
     HAS_YAML = False
 
 from ._tabular_reader import ToonTabularBasicParser, ToonTabularNestedParser
+from ._object_reader import ToonObjectBasicParser, ToonObjectNestedParser
 
 
 # ----------------------------
@@ -72,9 +73,7 @@ class ToonReader:
             # Dispatch parser
             # ---------------------------
             if self.format_type == "object":
-                raise NotImplementedError(
-                    f"Format type '{self.format_type}' is not implemented yet."
-                )
+                return self.object_parser(lines)
 
             elif self.format_type == "primitive_array":
                 raise NotImplementedError(
@@ -82,7 +81,7 @@ class ToonReader:
                 )
 
             elif self.format_type == "tabular_array":
-                # DO NOT pass self again
+                
                 return self.tabular_array_parser(lines)
 
             elif self.format_type == "mixed_array":
@@ -99,13 +98,44 @@ class ToonReader:
             pass
 
     # ------------------------
-    # Parser helpers
+    # Parser helpers : Object Data Format
     # ------------------------
+    def object_parser(self, lines: List[str]) -> pd.DataFrame:
+        """Parse object type TOON format."""
+
+        # Check if it's a nested format
+        if self._is_nested_object_format(lines):
+            print(f"is true")
+            parser = ToonObjectNestedParser(lines, self.flatten_nested, self.nested_depth, self.format_type)
+        else:
+            parser = ToonObjectBasicParser(lines, self.flatten_nested, self.nested_depth, self.format_type)
+        
+        # Parse and return data
+        return parser.parse()
+
+    
+    @staticmethod
+    def _is_nested_object_format(lines: List[str]) -> bool:
+        """Check if the lines indicate a nested object format."""
+        # Regex to check if there is a key but no value (i.e., potential nested object)
+        pattern = r"^\s*(?P<key>\w+):\s*$"  # A key without a value after ":"
+        
+        for line in lines:
+            match = re.match(pattern, line.strip())
+            if match:
+                print("True")
+                return True
+        return False
+    
+    # ------------------------
+    # Parser helpers : Tabular_Array Data Format
+    # ------------------------
+
     def tabular_array_parser(self, lines: List[str]) -> pd.DataFrame:
         """Parse tabular array TOON format."""
         header_line = lines[0]
         
-        if self._is_nested_format(header_line):
+        if self._is_nested_tabular_format(header_line):
             parser = ToonTabularNestedParser(
                 lines, self.flatten_nested, self.nested_depth, self.format_type
             )
@@ -118,6 +148,10 @@ class ToonReader:
         return data # pd.DataFrame(data)
     
     @staticmethod
-    def _is_nested_format(header_line: str) -> bool:
+    def _is_nested_tabular_format(header_line: str) -> bool:
         """Check if header indicates nested format."""
         return "]:" in header_line and "{" not in header_line
+    
+
+    
+   

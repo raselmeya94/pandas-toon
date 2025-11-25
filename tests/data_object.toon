@@ -1,0 +1,68 @@
+person:
+  name: Bob
+  address:
+    street: Barcelona
+    city: Spain
+    zipcode: 12340005
+  name: Alice
+  address:
+    street: Barcelona
+    city: Spain
+    zipcode: 12340005
+
+
+TOON DATA:
+---------------------------------
+[2]:
+  - id: 1
+    name: Alice
+    contact:
+      email: alice@example.com
+  - id: 2
+    name: Bob
+    contact:
+      phone: 555-1234
+      fax: 555-5678
+
+
+PANDAS READ TOON:
+----------------------------------
+
+   id   name      contact.email contact.phone contact.fax
+0   1  Alice  alice@example.com           NaN         NaN
+1   2    Bob                NaN      555-1234    555-5678
+
+
+PANDAS DataFrame : 
+-----------------------------------
+df = pd.DataFrame([
+    {"id": 1, "name": "Alice", "contact": {"email": "alice@example.com"}},
+    {"id": 2, "name": "Bob",  "contact": {"phone":"555-1234", "fax":"555-5678"}}
+])
+
+   id   name      contact.email contact.phone contact.fax
+0   1  Alice  alice@example.com           NaN         NaN
+1   2    Bob                NaN      555-1234    555-5678
+
+
+TOON WRITE DATA:
+----------------------------------
+[2]:
+  - id: 1
+    name: Alice
+    contact:
+      email: alice@example.com
+  - id: 2
+    name: Bob
+    contact:
+      phone: 555-1234
+      fax: 555-5678
+
+
+
+
+
+
+
+
+

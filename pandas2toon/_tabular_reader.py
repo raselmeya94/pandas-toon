@@ -30,7 +30,7 @@ class ToonParser(ABC):
         lines: list[str],
         flatten_nested: bool = False,
         nested_depth: int = 0,
-        format_type: str = "object",
+        format_type: str = "tabular_array",
     ) -> None:
         self.lines = lines
         self.header_line = lines[0].strip()
@@ -69,7 +69,7 @@ class ToonTabularBasicParser(ToonParser):
     #print("Loaded ToonTabularBasicParser")
     
     HEADER_PATTERN = r"^(?P<table_name>\w+)?\[#?(?P<lengthMarker>\d+)?(?P<N>\d+)(?P<delimiter>[^\]]+)?\]\{(?P<columns>[^\}]+)\}:"
-    def __init__(self, lines, flatten_nested=False, nested_depth=0, format_type="object"):
+    def __init__(self, lines, flatten_nested=False, nested_depth=0, format_type="tabular_array"):
         super().__init__(lines, flatten_nested, nested_depth, format_type)
     
     def parse(self) -> DataFrame:
@@ -473,7 +473,7 @@ class ToonTabularNestedParser(ToonParser):
     
     HEADER_PATTERN = r"^(?P<table_name>\w+)?\[#?(?P<lengthMarker>\d+)?(?P<N>\d+)(?P<delimiter>[^\]]+)?\]:"
     
-    def __init__(self, lines: list[str], flatten_nested: bool = False, nested_depth: int = 0, format_type: str = "object") -> None:
+    def __init__(self, lines: list[str], flatten_nested: bool = False, nested_depth: int = 0, format_type: str = "tabular_array") -> None:
         super().__init__(lines)
         self.flatten = flatten_nested
         self.nested_depth = nested_depth  # 0 = unlimited, N = flatten N levels only
